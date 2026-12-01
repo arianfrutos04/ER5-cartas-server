@@ -19,15 +19,11 @@ const gamesCollection = myDB.collection(process.env.MONGOGAMESCOLLECTION);
 const usersCollection = myDB.collection(process.env.MONGOUSERSCOLLECTION);
 const app = express()
 const port = process.env.PORT || 3000
-const mongodb_port = process.env.PORT_MONGO|| 4000;
 
 async function start() {
   try {
 
     await client.connect(mongodbRoute);
-    app.listen(mongodb_port, () => {
-      console.log(`Api is running on port ${mongodb_port}`);
-    })
     console.log(`Conexion con la base de datos Mongo Correcta`)
 
   }
